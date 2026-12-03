@@ -1,0 +1,6 @@
+{
+  "name": "Cadence Studio",
+  "description": "Multi-channel social content planner, editorial workflow, drag-and-drop scheduler, real-time analytics, and RBAC team collaboration hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

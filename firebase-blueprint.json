@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Publicly visible team member display metadata without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and notification preferences readable only by the user or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "pushEnabled": { "type": "boolean" },
+        "weeklyDigestEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "pushEnabled", "weeklyDigestEnabled", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "White-label multi-channel publishing organization and reporting configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-z0-9\\-]+$" },
+        "customDomain": { "type": "string", "maxLength": 120 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weeklyReportDay": {
+          "type": "string",
+          "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        },
+        "weeklyReportEmail": { "type": "string", "maxLength": 160 },
+        "autoCleanupDays": { "type": "number" },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "primaryColor",
+        "ownerId",
+        "weeklyReportDay",
+        "autoCleanupDays",
+        "teamMemberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Workspace team member with role-based access control and accountability metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "managing_editor", "content_uploader"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "maxLength": 80 },
+        "postsSubmitted": { "type": "number" },
+        "postsApproved": { "type": "number" },
+        "avgTurnaroundHours": { "type": "number" },
+        "teamMemberUids": { "type": "array" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "workspaceId",
+        "workspaceOwnerId",
+        "displayName",
+        "role",
+        "postsSubmitted",
+        "postsApproved",
+        "avgTurnaroundHours",
+        "teamMemberUids",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected social media destination (Facebook Page, YouTube Channel, Instagram, LinkedIn).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["facebook", "youtube", "instagram", "linkedin"] },
+        "accountName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "expiring", "expired"] },
+        "followersCount": { "type": "number" },
+        "tokenExpiresAt": { "type": "string", "maxLength": 40 },
+        "connectedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "platform",
+        "accountName",
+        "handle",
+        "status",
+        "followersCount",
+        "tokenExpiresAt",
+        "connectedBy",
+        "teamMemberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContentPost": {
+      "title": "ContentPost",
+      "description": "Multi-channel social media content post with staging media, editorial workflow state, and performance tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["video", "image", "text"] },
+        "mediaDurationSec": { "type": "number" },
+        "mediaResolution": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending_review", "changes_requested", "approved", "scheduled", "publishing", "published", "failed"]
+        },
+        "editorNotes": { "type": "string", "maxLength": 600 },
+        "targetPlatforms": { "type": "array" },
+        "targetAccountIds": { "type": "array" },
+        "customYoutubeTitle": { "type": "string", "maxLength": 100 },
+        "customFacebookCaption": { "type": "string", "maxLength": 1000 },
+        "customInstagramCaption": { "type": "string", "maxLength": 1000 },
+        "customLinkedinCaption": { "type": "string", "maxLength": 1000 },
+        "scheduledFor": { "type": "string", "maxLength": 40 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "metricsViews": { "type": "number" },
+        "metricsLikes": { "type": "number" },
+        "metricsComments": { "type": "number" },
+        "metricsShares": { "type": "number" },
+        "syncState": { "type": "string", "enum": ["synced", "pending_sync", "partial_error"] },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "createdBy",
+        "authorName",
+        "title",
+        "description",
+        "mediaType",
+        "status",
+        "targetPlatforms",
+        "targetAccountIds",
+        "syncState",
+        "metricsViews",
+        "metricsLikes",
+        "metricsComments",
+        "metricsShares",
+        "teamMemberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamNotification": {
+      "title": "TeamNotification",
+      "description": "Real-time team workflow notification entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetRole": { "type": "string", "enum": ["all", "admin", "managing_editor", "content_uploader"] },
+        "postId": { "type": "string", "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["review_submitted", "changes_requested", "approved", "scheduled", "published", "sync_alert"]
+        },
+        "message": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "readByUids": { "type": "array" },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "actorUid",
+        "actorName",
+        "targetRole",
+        "type",
+        "message",
+        "readByUids",
+        "teamMemberUids",
+        "createdAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable editorial and publishing audit trail record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorRole": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "postTitle": { "type": "string", "maxLength": 140 },
+        "details": { "type": "string", "maxLength": 300 },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "actorUid",
+        "actorName",
+        "actorRole",
+        "action",
+        "teamMemberUids",
+        "createdAt"
+      ]
+    },
+    "AnalyticsSnapshot": {
+      "title": "AnalyticsSnapshot",
+      "description": "Daily multi-channel performance analytics snapshot for time-series charts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "facebookViews": { "type": "number" },
+        "youtubeViews": { "type": "number" },
+        "instagramViews": { "type": "number" },
+        "linkedinViews": { "type": "number" },
+        "engagementRate": { "type": "number" },
+        "postsPublished": { "type": "number" },
+        "onTimeRate": { "type": "number" },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "date",
+        "facebookViews",
+        "youtubeViews",
+        "instagramViews",
+        "linkedinViews",
+        "engagementRate",
+        "postsPublished",
+        "onTimeRate",
+        "teamMemberUids",
+        "createdAt"
+      ]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "Automated weekly distribution and accountability report summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "totalReach": { "type": "number" },
+        "avgEngagementRate": { "type": "number" },
+        "postsPublished": { "type": "number" },
+        "onTimePercent": { "type": "number" },
+        "avgApprovalHours": { "type": "number" },
+        "topPlatform": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "summaryNotes": { "type": "string", "maxLength": 1000 },
+        "generatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "workspaceOwnerId",
+        "weekLabel",
+        "totalReach",
+        "avgEngagementRate",
+        "postsPublished",
+        "onTimePercent",
+        "avgApprovalHours",
+        "topPlatform",
+        "generatedBy",
+        "teamMemberUids",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public profile metadata for workspace collaborators."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated PII and notification preferences."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Organization branding and reporting configuration."
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "RBAC team membership records for a workspace."
+    },
+    "/workspaces/{workspaceId}/socialAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Connected social platform destinations."
+    },
+    "/workspaces/{workspaceId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ContentPost" },
+      "description": "Scheduled and editorial workflow content posts."
+    },
+    "/workspaces/{workspaceId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/TeamNotification" },
+      "description": "Real-time team collaboration alerts."
+    },
+    "/workspaces/{workspaceId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable status transition and action audit log."
+    },
+    "/workspaces/{workspaceId}/analyticsSnapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/AnalyticsSnapshot" },
+      "description": "Time-series multi-platform performance metrics."
+    },
+    "/workspaces/{workspaceId}/weeklyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/WeeklyReport" },
+      "description": "Automated weekly summary reports."
+    }
+  }
+}
